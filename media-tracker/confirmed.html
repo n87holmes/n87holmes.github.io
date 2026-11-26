@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Email confirmed · Media Tracker</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<div id="done">
+<h1>Your email is confirmed</h1>
+<p>Go back to Media Tracker and sign in with your email and password.</p>
+<p>Next time, you can also type the code from the email straight into the app.</p>
+</div>
+
+<div id="failed" hidden>
+<h1>That link didn't work</h1>
+<p>It may have expired or already been used. Open Media Tracker and sign in with your email and password. If your
+account still needs confirming, the app sends you a new code and asks for it.</p>
+</div>
+</main>
+<script>
+// The link comes back with sign-in details or an error after the #. Show the
+// right message, then remove them from the address bar.
+var hash = new URLSearchParams(location.hash.slice(1));
+var query = new URLSearchParams(location.search);
+if (hash.has('error') || query.has('error')) {
+  document.getElementById('done').hidden = true;
+  document.getElementById('failed').hidden = false;
+}
+if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
